@@ -38,6 +38,8 @@ class EncounterInfo:
     battle_outcome: "BattleOutcome | None" = None
     gif_path: Path | None = None
     tcg_card_path: Path | None = None
+    # Set by `log_encounter()`, so that one encounter is never logged twice
+    logged: bool = False
 
     @classmethod
     def create(cls, pokemon: "Pokemon", type: "EncounterType | None" = None) -> "EncounterInfo":
@@ -158,10 +160,11 @@ def log_encounter(encounter_info: EncounterInfo) -> None:
     pokemon = encounter_info.pokemon
 
     # Avoid double-logging an encounter.
-    if encounter_info.value is EncounterValue.RepeatEncounter:
+    if encounter_info.value is EncounterValue.RepeatEncounter or encounter_info.logged:
         return
 
     context.stats.is_first_encounter = False
+    encounter_info.logged = True
 
     log_entry = context.stats.log_encounter(encounter_info)
     if context.config.logging.log_encounters_to_console:

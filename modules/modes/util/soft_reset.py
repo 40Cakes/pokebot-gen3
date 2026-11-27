@@ -154,17 +154,42 @@ def advance_rng_sequence(steps: int = 1) -> int:
     return rng_value
 
 
+_RNG_MULTIPLIER = 1103515245
+_RNG_INCREMENT = 24691
+_RNG_MULTIPLIER_INVERSE = pow(_RNG_MULTIPLIER, -1, 0x1_0000_0000)
+
+
+def _is_in_rng_history(rng_value: int, rng_history: set, tolerance: int) -> bool:
+    """
+    Whether `rng_value` is in the history, or at most `tolerance` RNG steps away from a value that is.
+    """
+    if rng_value in rng_history:
+        return True
+    following = preceding = rng_value
+    for _ in range(tolerance):
+        following = (_RNG_MULTIPLIER * following + _RNG_INCREMENT) & 0xFFFF_FFFF
+        preceding = ((preceding - _RNG_INCREMENT) * _RNG_MULTIPLIER_INVERSE) & 0xFFFF_FFFF
+        if following in rng_history or preceding in rng_history:
+            return True
+    return False
+
+
 @debug.track
-def wait_for_unique_rng_value() -> Generator:
+def wait_for_unique_rng_value(tolerance: int = 0) -> Generator:
     """
     Wait until the RNG value is unique. This is faster if the `random_soft_reset_rng`
     is enabled.
+
+    :param tolerance: If the encounter starts a variable number of frames after this (the game doesn't react
+                      to the bot's input on exactly the same frame every time), two different values that are
+                      that few steps apart can still end up as the same RNG value (and so the same Pokémon.)
+                      The value then has to be at least `tolerance + 1` steps away from any earlier one.
     """
     rng_history = get_rng_state_history()
     rng_value = unpack_uint32(read_symbol("gRngValue"))
 
     context.message = "Waiting for a unique frame before continuing..."
-    while rng_value in rng_history:
+    while _is_in_rng_history(rng_value, rng_history, tolerance):
         if context.config.cheats.random_soft_reset_rng:
             rng_value = advance_rng_sequence()
         else:
