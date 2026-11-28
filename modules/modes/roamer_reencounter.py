@@ -50,7 +50,6 @@ class RoamerReencounterMode(BotMode):
                 MapRSE.ROUTE117,
                 MapRSE.VERDANTURF_TOWN,
                 MapRSE.VERDANTURF_TOWN_POKEMON_CENTER_1F,
-                MapRSE.VERDANTURF_TOWN_HOUSE,
             )
         elif context.rom.is_rs:
             allowed_maps = (
@@ -70,7 +69,6 @@ class RoamerReencounterMode(BotMode):
                 MapRSE.VERDANTURF_TOWN,
                 # This is actually the Pokémon Centre
                 MapRSE.VERDANTURF_TOWN_MART,
-                MapRSE.VERDANTURF_TOWN_HOUSE,
             )
         else:
             allowed_maps = (
