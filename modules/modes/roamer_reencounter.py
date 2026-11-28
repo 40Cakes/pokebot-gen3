@@ -53,6 +53,9 @@ class RoamerReencounterMode(BotMode):
                 MapRSE.ROUTE103,
                 MapRSE.OLDALE_TOWN,
                 MapRSE.OLDALE_TOWN_HOUSE1,
+                MapRSE.ROUTE101,
+                MapRSE.LITTLEROOT_TOWN,
+                MapRSE.LITTLEROOT_TOWN_MAYS_HOUSE_1F,
             )
         elif context.rom.is_rs:
             allowed_maps = (
@@ -75,6 +78,9 @@ class RoamerReencounterMode(BotMode):
                 MapRSE.ROUTE103,
                 MapRSE.OLDALE_TOWN,
                 MapRSE.OLDALE_TOWN_HOUSE1,
+                MapRSE.ROUTE101,
+                MapRSE.LITTLEROOT_TOWN,
+                MapRSE.LITTLEROOT_TOWN_MAYS_HOUSE_1F,
             )
         else:
             allowed_maps = (
@@ -280,6 +286,33 @@ class RoamerReencounterMode(BotMode):
                     yield from mount_bicycle()
 
                 yield from navigate_to(MapRSE.OLDALE_TOWN, (5, 7), avoid_encounters=False)
+
+            elif is_rse and player_map is MapRSE.LITTLEROOT_TOWN_MAYS_HOUSE_1F:
+                if player_coordinates == (2, 8):
+                    yield from walk_one_tile("Down")
+                else:
+                    yield from navigate_to(MapRSE.LITTLEROOT_TOWN_MAYS_HOUSE_1F, (2, 8))
+
+            elif is_rse and player_map is MapRSE.LITTLEROOT_TOWN:
+                if using_bike:
+                    yield from mount_bicycle()
+                    yield from navigate_to(MapRSE.ROUTE101, (7, 17), avoid_encounters=False)
+                    yield from unmount_bicycle()
+                else:
+                    yield from navigate_to(MapRSE.ROUTE101, (4, 17), run=True, avoid_encounters=False)
+
+            elif is_rse and player_map is MapRSE.ROUTE101:
+                if not get_map_data_for_current_position().has_encounters:
+                    yield from navigate_to(MapRSE.ROUTE101, (4, 17), run=True, avoid_encounters=False)
+
+                directions = ["Down", "Right", "Up", "Left"]
+                for index in range(42 if has_good_ability else 62):
+                    yield from ensure_facing_direction(directions[index % 4])
+
+                if using_bike:
+                    yield from mount_bicycle()
+
+                yield from navigate_to(MapRSE.LITTLEROOT_TOWN, (14, 8), avoid_encounters=False)
 
             elif is_frlg and player_map is MapFRLG.PALLET_TOWN_RIVALS_HOUSE:
                 if player_coordinates == (4, 8):
