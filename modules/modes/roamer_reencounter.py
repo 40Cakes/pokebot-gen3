@@ -47,6 +47,10 @@ class RoamerReencounterMode(BotMode):
                 MapRSE.ROUTE113,
                 MapRSE.FALLARBOR_TOWN,
                 MapRSE.FALLARBOR_TOWN_POKEMON_CENTER_1F,
+                MapRSE.ROUTE117,
+                MapRSE.VERDANTURF_TOWN,
+                MapRSE.VERDANTURF_TOWN_POKEMON_CENTER_1F,
+                MapRSE.VERDANTURF_TOWN_HOUSE,
             )
         elif context.rom.is_rs:
             allowed_maps = (
@@ -62,6 +66,11 @@ class RoamerReencounterMode(BotMode):
                 MapRSE.FALLARBOR_TOWN,
                 # This is actually the Pokémon Centre
                 MapRSE.FALLARBOR_TOWN_BATTLE_TENT_BATTLE_ROOM,
+                MapRSE.ROUTE117,
+                MapRSE.VERDANTURF_TOWN,
+                # This is actually the Pokémon Centre
+                MapRSE.VERDANTURF_TOWN_MART,
+                MapRSE.VERDANTURF_TOWN_HOUSE,
             )
         else:
             allowed_maps = (
@@ -212,6 +221,34 @@ class RoamerReencounterMode(BotMode):
                     yield from mount_bicycle()
 
                 yield from navigate_to(MapRSE.FALLARBOR_TOWN, (14, 7), avoid_encounters=False)
+
+            elif is_rse and player_map in (MapRSE.VERDANTURF_TOWN_POKEMON_CENTER_1F, MapRSE.VERDANTURF_TOWN_MART):
+                if player_coordinates == (7, 8):
+                    yield from walk_one_tile("Down")
+                else:
+                    destination_map = MapRSE.VERDANTURF_TOWN_POKEMON_CENTER_1F if context.rom.is_emerald else MapRSE.VERDANTURF_TOWN_MART
+                    yield from navigate_to(destination_map, (7, 8))
+
+            elif is_rse and player_map is MapRSE.VERDANTURF_TOWN:
+                if using_bike:
+                    yield from mount_bicycle()
+                    yield from navigate_to(MapRSE.ROUTE117, (19, 12), avoid_encounters=False)
+                    yield from unmount_bicycle()
+                else:
+                    yield from navigate_to(MapRSE.ROUTE117, (19, 13), run=True, avoid_encounters=False)
+
+            elif is_rse and player_map is MapRSE.ROUTE117:
+                if not get_map_data_for_current_position().has_encounters:
+                    yield from navigate_to(MapRSE.ROUTE117, (19, 13), run=True, avoid_encounters=False)
+
+                directions = ["Down", "Right", "Up", "Left"]
+                for index in range(42 if has_good_ability else 62):
+                    yield from ensure_facing_direction(directions[index % 4])
+
+                if using_bike:
+                    yield from mount_bicycle()
+
+                yield from navigate_to(MapRSE.VERDANTURF_TOWN, (16, 3), avoid_encounters=False)
 
             elif is_frlg and player_map is MapFRLG.PALLET_TOWN_RIVALS_HOUSE:
                 if player_coordinates == (4, 8):
