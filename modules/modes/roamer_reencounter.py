@@ -180,7 +180,11 @@ class RoamerReencounterMode(BotMode):
                 if player_coordinates == (3, 8):
                     yield from walk_one_tile("Down")
                 else:
-                    destination_map = MapRSE.LILYCOVE_CITY_HOUSE4 if context.rom.is_emerald else MapRSE.LILYCOVE_CITY_DEPARTMENT_STORE_1F
+                    destination_map = (
+                        MapRSE.LILYCOVE_CITY_HOUSE4
+                        if context.rom.is_emerald
+                        else MapRSE.LILYCOVE_CITY_DEPARTMENT_STORE_1F
+                    )
                     yield from navigate_to(destination_map, (3, 8))
 
             elif is_rse and player_map is MapRSE.LILYCOVE_CITY:
@@ -204,11 +208,18 @@ class RoamerReencounterMode(BotMode):
 
                 yield from navigate_to(MapRSE.LILYCOVE_CITY, (12, 14), avoid_encounters=False)
 
-            elif is_rse and player_map in (MapRSE.FALLARBOR_TOWN_POKEMON_CENTER_1F, MapRSE.FALLARBOR_TOWN_BATTLE_TENT_BATTLE_ROOM):
+            elif is_rse and player_map in (
+                MapRSE.FALLARBOR_TOWN_POKEMON_CENTER_1F,
+                MapRSE.FALLARBOR_TOWN_BATTLE_TENT_BATTLE_ROOM,
+            ):
                 if player_coordinates == (7, 8):
                     yield from walk_one_tile("Down")
                 else:
-                    destination_map = MapRSE.FALLARBOR_TOWN_POKEMON_CENTER_1F if context.rom.is_emerald else MapRSE.FALLARBOR_TOWN_BATTLE_TENT_BATTLE_ROOM
+                    destination_map = (
+                        MapRSE.FALLARBOR_TOWN_POKEMON_CENTER_1F
+                        if context.rom.is_emerald
+                        else MapRSE.FALLARBOR_TOWN_BATTLE_TENT_BATTLE_ROOM
+                    )
                     yield from navigate_to(destination_map, (7, 8))
 
             elif is_rse and player_map is MapRSE.FALLARBOR_TOWN:
@@ -236,7 +247,11 @@ class RoamerReencounterMode(BotMode):
                 if player_coordinates == (7, 8):
                     yield from walk_one_tile("Down")
                 else:
-                    destination_map = MapRSE.VERDANTURF_TOWN_POKEMON_CENTER_1F if context.rom.is_emerald else MapRSE.VERDANTURF_TOWN_MART
+                    destination_map = (
+                        MapRSE.VERDANTURF_TOWN_POKEMON_CENTER_1F
+                        if context.rom.is_emerald
+                        else MapRSE.VERDANTURF_TOWN_MART
+                    )
                     yield from navigate_to(destination_map, (7, 8))
 
             elif is_rse and player_map is MapRSE.VERDANTURF_TOWN:
