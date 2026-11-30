@@ -38,6 +38,18 @@ def get_last_update_check_datetime() -> datetime | None:
         return None
 
 
+def release_has_downloadable_asset(release_data: dict) -> bool:
+    if "html_url" not in release_data or "assets" not in release_data:
+        return False
+    
+    assets = release_data["assets"]
+    if len(assets) == 0:
+        return False
+
+    first_asset = assets[0]
+    return "browser_download_url" in first_asset and "name" in first_asset
+
+
 def get_most_recent_release_on_github() -> ReleaseInfo | None:
     try:
         response = requests.get("https://api.github.com/repos/40cakes/pokebot-gen3/releases/latest")
@@ -49,13 +61,7 @@ def get_most_recent_release_on_github() -> ReleaseInfo | None:
         console.print(f"[bold yellow]Error while checking for updates:[/] [yellow]{str(e)}[/]")
         return None
 
-    if (
-        "html_url" in data
-        and "assets" in data
-        and len(data["assets"]) > 0
-        and "browser_download_url" in data["assets"][0]
-        and "name" in data["assets"][0]
-    ):
+    if release_has_downloadable_asset(data):
         with open(get_base_path() / ".last-update-check", "w") as file:
             file.write(str(datetime.now()))
 
