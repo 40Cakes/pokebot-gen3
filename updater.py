@@ -38,7 +38,19 @@ def get_last_update_check_datetime() -> datetime | None:
         return None
 
 
-def get_most_recent_release_on_github() -> ReleaseInfo | None:
+def release_has_downloadable_asset(release_data: dict) -> bool:
+    if "html_url" not in release_data or "assets" not in release_data:
+        return False
+    
+    assets = release_data["assets"]
+    if len(assets) == 0:
+        return False
+
+    first_asset = assets[0]
+    return "browser_download_url" in first_asset and "name" in first_asset
+
+
+def get_latest_release() -> ReleaseInfo | None:
     try:
         response = requests.get("https://api.github.com/repos/40cakes/pokebot-gen3/releases/latest")
         if response.status_code != 200:
@@ -49,13 +61,7 @@ def get_most_recent_release_on_github() -> ReleaseInfo | None:
         console.print(f"[bold yellow]Error while checking for updates:[/] [yellow]{str(e)}[/]")
         return None
 
-    if (
-        "html_url" in data
-        and "assets" in data
-        and len(data["assets"]) > 0
-        and "browser_download_url" in data["assets"][0]
-        and "name" in data["assets"][0]
-    ):
+    if release_has_downloadable_asset(data):
         with open(get_base_path() / ".last-update-check", "w") as file:
             file.write(str(datetime.now()))
 
@@ -90,9 +96,13 @@ def extract_update_file(release_info: ReleaseInfo) -> bool:
 
 
 def run_updater(ignore_last_update: bool = False) -> None:
+    one_day_in_seconds = 86400
     last_update = get_last_update_check_datetime()
-    if ignore_last_update or last_update is None or datetime.now().timestamp() - last_update.timestamp() > 86400:
-        release_info = get_most_recent_release_on_github()
+    update_check_is_due = (
+        last_update is None or datetime.now().timestamp() - last_update.timestamp() > one_day_in_seconds
+    )
+    if ignore_last_update or update_check_is_due:
+        release_info = get_latest_release()
         if release_info is not None and release_info.tag_name != pokebot_version:
             console.print("\n[green bold]There is a new update available![/]\n")
             console.print(
