@@ -96,8 +96,12 @@ def extract_update_file(release_info: ReleaseInfo) -> bool:
 
 
 def run_updater(ignore_last_update: bool = False) -> None:
+    one_day_in_seconds = 86400
     last_update = get_last_update_check_datetime()
-    if ignore_last_update or last_update is None or datetime.now().timestamp() - last_update.timestamp() > 86400:
+    update_check_is_due = (
+        last_update is None or datetime.now().timestamp() - last_update.timestamp() > one_day_in_seconds
+    )
+    if ignore_last_update or update_check_is_due:
         release_info = get_most_recent_release_on_github()
         if release_info is not None and release_info.tag_name != pokebot_version:
             console.print("\n[green bold]There is a new update available![/]\n")
