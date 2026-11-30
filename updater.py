@@ -50,7 +50,7 @@ def release_has_downloadable_asset(release_data: dict) -> bool:
     return "browser_download_url" in first_asset and "name" in first_asset
 
 
-def get_most_recent_release_on_github() -> ReleaseInfo | None:
+def get_latest_release() -> ReleaseInfo | None:
     try:
         response = requests.get("https://api.github.com/repos/40cakes/pokebot-gen3/releases/latest")
         if response.status_code != 200:
@@ -102,7 +102,7 @@ def run_updater(ignore_last_update: bool = False) -> None:
         last_update is None or datetime.now().timestamp() - last_update.timestamp() > one_day_in_seconds
     )
     if ignore_last_update or update_check_is_due:
-        release_info = get_most_recent_release_on_github()
+        release_info = get_latest_release()
         if release_info is not None and release_info.tag_name != pokebot_version:
             console.print("\n[green bold]There is a new update available![/]\n")
             console.print(
