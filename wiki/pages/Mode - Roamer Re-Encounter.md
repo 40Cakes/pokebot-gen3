@@ -22,21 +22,10 @@ encounters the Roamer, in which case it switches back to manual mode.
      - (Emerald) You need to have defeated the first trainer when entering the route from Lilycove City
    - Lilycove City
    - the house to the left of the Pokémon Center in Lilycove City
-   - Route 113
-     - (Emerald) You need to have defeated the couple of trainers when entering the route from Fallarbor Town
-   - Fallarbor Town
-   - the Pokémon Center in Fallarbor Town
    - Route 117
      - You need to have defeated the couple of trainers when entering the route from Verdanturf Town
    - Verdanturf Town
    - the Pokémon Center in Verdanturf Town
-   - Route 103
-   - Oldale Town
-   - the house to the left of the PokéMart in Oldale Town
-   - Route 101
-   - Littleroot Town
-   - May's house in Littleroot Town
-
 5. Optional, but it speeds things up: Have the Mach Bike in your inventory.
 
 
