@@ -53,6 +53,7 @@ class FlyDestinationRSE(Enum):
     PokemonLeague = (28, 10)
     EverGrandeCity = (28, 11)
     PacifidlogTown = (18, 12)
+    BattleFrontier = (23, 14)
 
     def get_flag_name(self) -> str:
         return {
@@ -73,6 +74,7 @@ class FlyDestinationRSE(Enum):
             self.PokemonLeague: "LANDMARK_POKEMON_LEAGUE" if context.rom.is_emerald else "SYS_POKEMON_LEAGUE_FLY",
             self.EverGrandeCity: "VISITED_EVER_GRANDE_CITY",
             self.PacifidlogTown: "VISITED_PACIFIDLOG_TOWN",
+            self.BattleFrontier: "LANDMARK_BATTLE_FRONTIER",
         }[self]
 
     def get_map_region(self) -> int:

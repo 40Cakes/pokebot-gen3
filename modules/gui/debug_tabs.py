@@ -1037,8 +1037,19 @@ class EventVarsTab(DebugTab):
         self._mini_window.geometry(f"{scaled(300)}x{scaled(100)}")
 
         def remove_window(event=None):
-            self._mini_window.destroy()
-            self._mini_window = None
+            if self._mini_window is not None:
+                self._mini_window.destroy()
+                self._mini_window = None
+
+        def handle_focus_out(event=None):
+            # Tk also sends `<FocusOut>` to the toplevel when focus moves around inside it (e.g. when the
+            # context menu that opened this window releases its grab), so only close the window if the
+            # focus has really left it.
+            if self._mini_window is None:
+                return
+            focused_widget = self._mini_window.focus_get()
+            if focused_widget is None or focused_widget.winfo_toplevel() is not self._mini_window:
+                remove_window()
 
         self._mini_window.protocol("WM_DELETE_WINDOW", remove_window)
         self._mini_window.rowconfigure(2, weight=1)
@@ -1081,7 +1092,7 @@ class EventVarsTab(DebugTab):
         error_label = ttk.Label(frame, text="", foreground="red")
         error_label.grid(row=3, column=0, sticky="W")
 
-        self._mini_window.bind("<FocusOut>", remove_window)
+        self._mini_window.bind("<FocusOut>", handle_focus_out)
         self._mini_window.bind("<Escape>", remove_window)
         self._mini_window.bind("<Control-q>", remove_window)
 

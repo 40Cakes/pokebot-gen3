@@ -5,10 +5,12 @@
 @import "layout/clock.css";
 @import "layout/current-encounter-stats.css";
 @import "layout/daycare.css";
+@import "layout/hoenn-map.css";
 @import "layout/info-bubbles.css";
 @import "layout/inputs.css";
 @import "layout/party-list.css";
 @import "layout/phase-and-total-stats.css";
+@import "layout/roamer.css";
 @import "layout/route-encounters.css";
 @import "layout/safari-rates.css";
 @import "layout/section-checklist.css";

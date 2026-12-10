@@ -294,11 +294,21 @@ class BattleStrategyUtil:
         return shake_success_probability**4
 
     def _calculate_base_move_damage(
-        self, move: "Move", attacker: "BattlePokemon", defender: "BattlePokemon", is_critical_hit: bool = False
+        self,
+        move: "Move",
+        attacker: "Pokemon | BattlePokemon",
+        defender: "BattlePokemon",
+        is_critical_hit: bool = False,
     ):
         # It is possible for the player to attack themselves (in double battles), so these
         # two things are not mutually exclusive and thus need to be checked separately.
-        if attacker in self._battle_state.own_side:
+        # A `Pokemon` (rather than a `BattlePokemon`) is a party member that is not currently
+        # battling, e.g. when evaluating rotation targets. It always belongs to the player.
+        if not isinstance(attacker, BattlePokemon):
+            attacker_side = self._battle_state.own_side
+            attacker_is_player = True
+            attacker_partner = None
+        elif attacker in self._battle_state.own_side:
             attacker_side = self._battle_state.own_side
             attacker_is_player = True
             attacker_partner = self._battle_state.own_side.partner_for(attacker)
@@ -307,7 +317,11 @@ class BattleStrategyUtil:
             attacker_is_player = False
             attacker_partner = self._battle_state.opponent.partner_for(attacker)
 
-        if defender in self._battle_state.own_side:
+        if not isinstance(defender, BattlePokemon):
+            defender_side = self._battle_state.own_side
+            defender_is_player = True
+            defender_partner = None
+        elif defender in self._battle_state.own_side:
             defender_side = self._battle_state.own_side
             defender_is_player = True
             defender_partner = self._battle_state.own_side.partner_for(defender)

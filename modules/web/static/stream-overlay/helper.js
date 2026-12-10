@@ -444,6 +444,10 @@ export function getSpeciesGoal(speciesName, checklistConfig) {
  * @return {number}
  */
 export function getSpeciesCatches(speciesName, checklistConfig, stats, avoidCountingSpecies = []) {
+    if (speciesName === "Latias" || speciesName === "Latios") {
+        return (stats.pokemon["Latias"]?.shiny_encounters ?? 0) + (stats.pokemon["Latios"]?.shiny_encounters ?? 0);
+    }
+
     if (typeof checklistConfig[speciesName] !== "undefined") {
         let result = stats.pokemon[speciesName]?.catches ?? 0;
         for (const similarSpeciesName of checklistConfig[speciesName].similarSpecies) {
@@ -485,7 +489,11 @@ export function getSectionProgress(sectionChecklist, stats) {
 
         let entryCaught = 0;
         if (stats.pokemon.hasOwnProperty(checklistSpeciesName)) {
-            entryCaught += stats.pokemon[checklistSpeciesName].catches;
+            if (checklistSpeciesName === "Latias" || checklistSpeciesName === "Latios") {
+                entryCaught += stats.pokemon[checklistSpeciesName].shiny_encounters;
+            } else {
+                entryCaught += stats.pokemon[checklistSpeciesName].catches;
+            }
         }
         if (Array.isArray(checklistEntry.similarSpecies)) {
             for (const similarSpeciesName of checklistEntry.similarSpecies) {

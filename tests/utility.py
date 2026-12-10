@@ -59,6 +59,9 @@ class MockStatsDatabase:
             self.last_encounter.outcome = battle_outcome
             self.logged_encounters[-1].outcome = battle_outcome
 
+    def get_first_roamer_encounter_id(self, pokemon: "Pokemon") -> int | None:
+        return None
+
     def log_fishing_attempt(self, attempt: "FishingAttempt"):
         self.last_fishing_attempt = attempt
 

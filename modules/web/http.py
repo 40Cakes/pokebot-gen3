@@ -11,11 +11,10 @@ from aiohttp import web
 from apispec import APISpec
 from apispec.yaml_utils import load_operations_from_docstring
 
-from modules.daycare import get_daycare_data
-from modules.game import get_current_game_data
-
 from modules.console import console
 from modules.context import context
+from modules.daycare import get_daycare_data
+from modules.game import get_current_game_data
 from modules.items import get_item_bag, get_item_storage
 from modules.libmgba import inputs_to_strings
 from modules.main import work_queue, submit_to_work_queue
@@ -27,6 +26,7 @@ from modules.player import get_player, get_player_avatar
 from modules.pokedex import get_pokedex
 from modules.pokemon_party import get_party
 from modules.pokemon_storage import get_pokemon_storage
+from modules.roamer import get_roamer
 from modules.runtime import get_base_path
 from modules.state_cache import StateCacheItem
 from modules.version import pokebot_version, pokebot_name
@@ -443,6 +443,11 @@ def http_server(host: str, port: int) -> web.AppRunner:
             }
 
         return web.json_response(await _run_via_work_queue(get_map_dict))
+
+    @route.get("/roamer")
+    async def http_get_roamer(request: web.Request):
+        roamer = await _run_via_work_queue(get_roamer)
+        return web.json_response(roamer.to_dict() if roamer is not None else None)
 
     @route.get("/game_state")
     async def http_get_game_state(request: web.Request):

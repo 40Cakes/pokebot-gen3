@@ -1536,6 +1536,7 @@ class PokemonCenter(Enum):
     MossdeepCity = (MapRSE.MOSSDEEP_CITY, (28, 16))
     EvergrandeCity = (MapRSE.EVER_GRANDE_CITY, (27, 48))
     PacifidlogTown = (MapRSE.PACIFIDLOG_TOWN, (8, 15))
+    BattleFrontier = (MapRSE.BATTLE_FRONTIER_OUTSIDE_EAST, (3, 51))
 
     PalletTown = (MapFRLG.PALLET_TOWN, (6, 7))
     ViridianCity = (MapFRLG.VIRIDIAN_CITY, (26, 26))

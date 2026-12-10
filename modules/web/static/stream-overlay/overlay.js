@@ -22,10 +22,11 @@ import {
 import {hideCurrentEncounterStats, showCurrentEncounterStats} from "./content/current-encounter-stats.js";
 import {updateInputs} from "./content/inputs.js";
 import {updateClock} from "./content/clock.js";
-import {getLastEncounterSpecies, sleep} from "./helper.js";
+import {sleep} from "./helper.js";
 import {updateDaycareBox} from "./content/daycare.js";
 import {fireConfetti, fireWaterBubbleBurst} from "./content/effects.js";
 import {showSafariRates} from "./content/safari-rates.js";
+import {updateRoamerBox} from "./content/roamer.js";
 
 const BATTLE_STATES = ["BATTLE_STARTING", "BATTLE", "BATTLE_ENDING"];
 
@@ -59,6 +60,10 @@ async function doFullUpdate(state, retryOnError = true) {
                 state.daycareMode = true;
             }
 
+            if (customState["roamer_mode"]) {
+                state.roamerMode = true;
+            }
+
             if (customState["countdown_target"]) {
                 state.countdownTarget = customState["countdown_target"];
             }
@@ -90,7 +95,7 @@ async function doFullUpdate(state, retryOnError = true) {
 
             updateMapName(state.map);
             updateRouteEncountersList(state, config.sectionChecklist);
-            updateSectionChecklist(config.sectionChecklist, state.stats, state.mapEncounters, state.additionalRouteSpecies, state.lastEncounterType);
+            updateSectionChecklist(config.sectionChecklist, state.stats, state.mapEncounters, state.additionalRouteSpecies, state.lastEncounterType, state);
             updateShinyLog(state.shinyLog);
             updateEncounterLog(state.encounterLog);
             updatePartyList(state.party);
@@ -100,6 +105,7 @@ async function doFullUpdate(state, retryOnError = true) {
             updateTotalStats(state.stats, state.encounterRate);
             updateInfoBubbles(state.mapEncounters, state.stats, state.targetTimers, state.lastEncounterType, state.party, state.countdownTarget);
             updateDaycareBox(state.emulator.bot_mode, state);
+            updateRoamerBox(state);
 
             hadSuccess = true;
         } catch (error) {
@@ -125,9 +131,9 @@ async function doUpdateAfterEncounter(state) {
         state.shinyLog = shinyLog;
 
         updateShinyLog(state.shinyLog);
-        updateSectionChecklist(config.sectionChecklist, state.stats, state.mapEncounters, state.additionalRouteSpecies, state.lastEncounterType);
+        updateSectionChecklist(config.sectionChecklist, state.stats, state.mapEncounters, state.additionalRouteSpecies, state.lastEncounterType, state);
         updateRouteEncountersList(state, config.sectionChecklist);
-        updateSectionChecklist(config.sectionChecklist, state.stats, state.mapEncounters, state.additionalRouteSpecies, state.lastEncounterType);
+        updateSectionChecklist(config.sectionChecklist, state.stats, state.mapEncounters, state.additionalRouteSpecies, state.lastEncounterType, state);
         updatePhaseStats(state.stats);
         updateTotalStats(state.stats, state.encounterRate);
         updatePokeNavInfoBubble(null);
@@ -190,7 +196,11 @@ function handleGameState(event, state) {
     // After exiting a battle, we might need to update the shiny log, and also
     // hide the encounter stats again.
     if (isInBattle && state.gameState === "OVERWORLD") {
-        hideCurrentEncounterStats();
+        if (!state.roamerMode) {
+            hideCurrentEncounterStats();
+        } else {
+            window.setTimeout(() => hideCurrentEncounterStats(), 30000);
+        }
         doUpdateAfterEncounter(state).then(() => {
         });
         isInBattle = false;
@@ -213,7 +223,7 @@ function handleBotMode(event, state) {
     if (previousModeWasDaycare !== newModeIsDaycare) {
         updateDaycareBox(event, state);
         updateRouteEncountersList(state, config.sectionChecklist);
-        updateSectionChecklist(config.sectionChecklist, state.stats, state.mapEncounters, state.additionalRouteSpecies, state.lastEncounterType);
+        updateSectionChecklist(config.sectionChecklist, state.stats, state.mapEncounters, state.additionalRouteSpecies, state.lastEncounterType, state);
     }
 }
 
@@ -256,7 +266,7 @@ function handleWildEncounter(event, state) {
 
     updateRouteEncountersList(state, config.sectionChecklist);
     animateRouteEncounterSprite(event.pokemon.species_name_for_stats);
-    updateSectionChecklist(config.sectionChecklist, state.stats, state.mapEncounters, state.additionalRouteSpecies, state.lastEncounterType);
+    updateSectionChecklist(config.sectionChecklist, state.stats, state.mapEncounters, state.additionalRouteSpecies, state.lastEncounterType, state);
     updatePhaseStats(state.stats);
     updateTotalStats(state.stats, state.encounterRate);
     updateEncounterInfoBubble(event.pokemon.species_name_for_stats, state.stats, event.pokemon.gender);
@@ -278,6 +288,13 @@ function handleMapChange(event, state) {
     if (state.lastEncounter && ["hatched", "gift", "static"].includes(state.lastEncounter.type)) {
         state.additionalRouteSpecies.add(state.lastEncounter.pokemon.species_name_for_stats);
     }
+    if (state.roamerMode) {
+        fetchers.roamer().then(roamerData => {
+            state.roamer = roamerData;
+            console.log(roamerData);
+            updateRoamerBox(state);
+        });
+    }
 }
 
 /**
@@ -287,7 +304,7 @@ function handleMapChange(event, state) {
 function handleMapEncounters(event, state) {
     state.mapEncounters = event;
     updateRouteEncountersList(state, config.sectionChecklist);
-    updateSectionChecklist(config.sectionChecklist, state.stats, state.mapEncounters, state.additionalRouteSpecies, state.lastEncounterType);
+    updateSectionChecklist(config.sectionChecklist, state.stats, state.mapEncounters, state.additionalRouteSpecies, state.lastEncounterType, state);
 }
 
 /**
@@ -297,7 +314,7 @@ function handleMapEncounters(event, state) {
 function handlePlayerAvatar(event, state) {
     if (state.logPlayerAvatarChange(event)) {
         updateRouteEncountersList(state, config.sectionChecklist);
-        updateSectionChecklist(config.sectionChecklist, state.stats, state.mapEncounters, state.additionalRouteSpecies, state.lastEncounterType);
+        updateSectionChecklist(config.sectionChecklist, state.stats, state.mapEncounters, state.additionalRouteSpecies, state.lastEncounterType, state);
     }
 }
 
@@ -381,8 +398,13 @@ function handleCustomEvent(event, state) {
             } else {
                 updateDaycareBox(state.emulator.bot_mode, state);
                 updateRouteEncountersList(state, config.sectionChecklist);
-                updateSectionChecklist(config.sectionChecklist, state.stats, state.mapEncounters, state.additionalRouteSpecies, state.lastEncounterType);
+                updateSectionChecklist(config.sectionChecklist, state.stats, state.mapEncounters, state.additionalRouteSpecies, state.lastEncounterType, state);
             }
+            break;
+
+        case "enable_roamer_mode":
+        case "disable_roamer_mode":
+            state.roamerMode = event["action"] === "enable_roamer_mode";
             break;
 
         case "update_safari_rates":
@@ -485,6 +507,7 @@ export default async function runOverlay() {
     if (config.gymMode) {
         document.getElementById("route-encounters").style.display = "none";
         document.getElementById("daycare-info").style.display = "none";
+        document.getElementById("roamer-info").style.display = "none";
         document.getElementById("section-checklist").style.display = "none";
         document.getElementById("gym-message").style.display = "block";
         document.getElementById("gym-message").style.flex = "1";
@@ -497,24 +520,16 @@ export default async function runOverlay() {
                         continue;
                     }
 
-                    let isCompleted = true;
-                    let flagRequirements = li.dataset.flag.replaceAll(" ", "").split(",");
-                    for (const requirement of flagRequirements) {
-                        if (requirement[0] === "!") {
-                            if (flags[requirement.slice(1)]) {
-                                isCompleted = false;
-                                break;
-                            }
-                        } else {
-                            if (!flags[requirement]) {
-                                isCompleted = false;
-                                break;
-                            }
-                        }
-                    }
+                    const isRequirementMet = requirement =>
+                        requirement[0] === "!" ? !flags[requirement.slice(1)] : !!flags[requirement];
+                    const isCompleted = li.dataset.flag
+                        .replaceAll(" ", "")
+                        .split(",")
+                        .every(requirement => requirement.split("|").some(isRequirementMet));
 
                     li.className = isCompleted ? "completed" : "";
                 }
+                updateBadgeList(state.emulator.game.title, flags);
             });
         }
         window.setInterval(updateChecklist, 10000);
@@ -525,48 +540,12 @@ export default async function runOverlay() {
             .replace("é", "e")
             .replace("’", "'");
 
-        let numberOfIceFails = 0;
-        const iceFailMessages = [
-            "Fail the ice puzzle once",
-            "Fail it a second time, for good measure",
-            "That was fun, do it again!",
-            "Starting to get embarrassing...",
-            "Oh my.",
-        ];
-
         eventListeners["MapChange"] = event => {
             /** @type {MapLocation} */
             const eventData = JSON.parse(event.data);
             currentLocation.innerText = eventData.map.pretty_name
                 .replace("é", "e")
                 .replace("’", "'");
-
-            if (eventData.map.pretty_name === "Sootopolis City Gym (B1F)" && eventData.player_position[1] < 22) {
-                fetchers.eventFlags().then(flags => {
-                    if (flags["BADGE08_GET"]) {
-                        return;
-                    }
-
-                    if (iceFailMessages.length > numberOfIceFails) {
-                        const lastEntry = document.querySelector("#gym-message ul li[data-flag=BADGE08_GET]");
-                        const entry = document.createElement("li");
-                        entry.className = "completed";
-                        entry.innerText = iceFailMessages[numberOfIceFails];
-                        lastEntry.parentElement.insertBefore(entry, lastEntry);
-                    } else if (numberOfIceFails === iceFailMessages.length) {
-                        const lastEntry = document.querySelector("#gym-message ul li[data-flag=BADGE08_GET]");
-                        const entry = document.createElement("li");
-                        entry.className = "completed ice-challenge-counter";
-                        entry.innerText = `Fail the ice challenge ${numberOfIceFails + 1} times in total`;
-                        lastEntry.parentElement.insertBefore(entry, lastEntry);
-                    } else {
-                        const entry = document.querySelector("#gym-message ul li.ice-challenge-counter");
-                        entry.innerText = `Fail the ice challenge ${numberOfIceFails + 1} times in total`;
-                    }
-
-                    numberOfIceFails++;
-                });
-            }
         };
     }
 

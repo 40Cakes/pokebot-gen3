@@ -16,8 +16,9 @@ const speciesListElements = {};
  * @param {PokeBotApi.GetMapEncountersResponse} mapEncounters
  * @param {string[]} additionalRouteSpecies
  * @param {EncounterType} encounterType
+ * @param {OverlayState} state
  */
-const updateSectionChecklist = (checklistConfig, stats, mapEncounters, additionalRouteSpecies, encounterType) => {
+const updateSectionChecklist = (checklistConfig, stats, mapEncounters, additionalRouteSpecies, encounterType, state) => {
     // Special case for then the checklist is empty or undefined.
     if (!checklistConfig || Object.keys(checklistConfig).length === 0) {
         ul.parentElement.style.display = "none";
@@ -27,6 +28,10 @@ const updateSectionChecklist = (checklistConfig, stats, mapEncounters, additiona
 
     // This is run the first time the list gets updated and will create all the entries.
     if (ul.childElementCount === 0) {
+        document.querySelector("#section-checklist h2 span").innerText = checklistConfig.hasOwnProperty("Ditto")
+            ? "Shiny Pokemon still needed to complete the challenge"
+            : "Shiny Pokemon needed before the next gym";
+
         for (const speciesName in checklistConfig) {
             const entry = checklistConfig[speciesName];
             if (entry.hidden) {
@@ -102,6 +107,27 @@ const updateSectionChecklist = (checklistConfig, stats, mapEncounters, additiona
                 isAvailableOnThisRoute = true;
                 break;
             }
+        }
+
+        if (speciesName === "Latias" || speciesName === "Latios") {
+            if (state.roamerMode) {
+                isAvailableOnThisRoute = true;
+            }
+
+            let caught = false;
+            if (state.roamer?.pokemon?.species) {
+                elements.sprite.setAttribute("species", state.roamer.pokemon.species);
+            } else if ((stats.pokemon["Latias"]?.catches ?? 0) > (stats.pokemon["Latios"]?.catches ?? 0)) {
+                elements.sprite.setAttribute("species", "Latias");
+                caught = true;
+            } else if ((stats.pokemon["Latios"]?.catches ?? 0) > 0) {
+                elements.sprite.setAttribute("species", "Latios");
+                caught = true;
+            }
+
+            elements.li.querySelector(".tick").src = caught
+                ? "/static/sprites/stream-overlay/tick.png"
+                : "/static/sprites/stream-overlay/hourglass.png";
         }
 
         if (isAvailableOnThisRoute && !isCompleted && !elements.li.classList.contains("in-progress")) {

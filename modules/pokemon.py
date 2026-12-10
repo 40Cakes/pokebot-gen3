@@ -430,6 +430,16 @@ class StatsValues:
             data.get("special_defence", 0),
         )
 
+    def to_dict(self) -> dict:
+        return {
+            "hp": self.hp,
+            "attack": self.attack,
+            "defence": self.defence,
+            "speed": self.speed,
+            "special_attack": self.special_attack,
+            "special_defence": self.special_defence,
+        }
+
     def __getitem__(self, item):
         return self.__getattribute__(item)
 

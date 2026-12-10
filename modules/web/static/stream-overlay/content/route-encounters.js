@@ -238,6 +238,11 @@ const getEncounterList = (state) => {
     ) {
         encounterList = [];
         regularEncounterList = [];
+    } else if (state.roamerMode) {
+        return [
+            {species_name: "Latias", encounter_rate: 0},
+            {species_name: "Latios", encounter_rate: 0},
+        ];
     } else if (state.lastEncounter?.pokemon?.species?.name === "Rayquaza") {
         // When hunting Rayquaza, we need to move between the top floor and 5F of Sky Pillar,
         // but on 5F there are some more encounters. That leads to constant flickering of the

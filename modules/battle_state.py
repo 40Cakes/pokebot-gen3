@@ -373,7 +373,7 @@ class BattleStateSide:
                     return True
             return False
         else:
-            return NotImplemented
+            return False
 
     @property
     def active_battlers(self) -> list["BattlePokemon"]:

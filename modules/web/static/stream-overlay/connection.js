@@ -41,6 +41,9 @@ export const fetchers = {
     /** @return {Promise<PokeBotApi.GetDaycareResponse>} */
     daycare: () => fetch("/daycare").then(response => response.json()),
 
+    /** @return {Promise<PokeBotApi.GetRoamerResponse>} */
+    roamer: () => fetch("/roamer").then(response => response.json()),
+
     /** @return {Promise<object>} */
     customState: () => fetch("/custom_state").then(response => response.json()),
 };
@@ -65,6 +68,7 @@ export function loadAllData(state) {
                 fetchers.gameState(),
                 fetchers.pokemonStorage(),
                 fetchers.daycare(),
+                fetchers.roamer(),
                 fetchers.customState(),
             ]).then(
                 data => {
@@ -81,8 +85,9 @@ export function loadAllData(state) {
                     state.gameState = data[10];
                     state.pokemonStorage = data[11];
                     state.daycare = data[12];
+                    state.roamer = data[13];
                     state.reset();
-                    resolve(data[13]);
+                    resolve(data[14]);
                 },
                 reject);
         }

@@ -111,6 +111,12 @@ export default class OverlayState {
     /** @type {boolean} */
     daycareMode = false;
 
+    /** @type {PokeBotApi.GetRoamerResponse} */
+    roamer = null;
+
+    /** @type {boolean} */
+    roamerMode = false;
+
     /** @type {number | null} */
     countdownTarget = config.countdownTarget ?? null;
 

@@ -3,7 +3,7 @@ from typing import Generator, Union, Callable
 
 from modules.context import context
 from modules.debug import debug
-from modules.map_data import PokemonCenter
+from modules.map_data import PokemonCenter, MapRSE, MapFRLG
 from modules.memory import get_event_flag, get_game_state_symbol, unpack_uint32, read_symbol, get_game_state, GameState
 from modules.menu_parsers import CursorOptionEmerald, CursorOptionFRLG, CursorOptionRS
 from modules.menuing import PokemonPartyMenuNavigator, StartMenuNavigator, is_fade_active
