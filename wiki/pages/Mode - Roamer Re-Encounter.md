@@ -18,6 +18,14 @@ encounters the Roamer, in which case it switches back to manual mode.
    - Route 110
    - Slateport City
    - Slateport Battle Tent (R/S) / Slateport Contest Hall (Emerald)
+   - Route 121
+     - (Emerald) You need to have defeated the first trainer when entering the route from Lilycove City
+   - Lilycove City
+   - the house to the left of the Pokémon Center in Lilycove City
+   - Route 117
+     - You need to have defeated the couple of trainers when entering the route from Verdanturf Town
+   - Verdanturf Town
+   - the Pokémon Center in Verdanturf Town
 5. Optional, but it speeds things up: Have the Mach Bike in your inventory.
 
 
