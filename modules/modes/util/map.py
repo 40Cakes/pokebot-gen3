@@ -54,6 +54,8 @@ _closest_pokemon_centers: dict[MapFRLG | MapRSE, list[PokemonCenter]] = {
     MapRSE.FALLARBOR_TOWN: [PokemonCenter.FallarborTown],
     MapRSE.VERDANTURF_TOWN: [PokemonCenter.VerdanturfTown],
     MapRSE.PACIFIDLOG_TOWN: [PokemonCenter.PacifidlogTown],
+    MapRSE.BATTLE_FRONTIER_OUTSIDE_WEST: [PokemonCenter.BattleFrontier],
+    MapRSE.BATTLE_FRONTIER_OUTSIDE_EAST: [PokemonCenter.BattleFrontier],
     # Kanto
     MapFRLG.ROUTE1: [PokemonCenter.PalletTown, PokemonCenter.ViridianCity],
     MapFRLG.ROUTE2: [PokemonCenter.ViridianCity, PokemonCenter.PewterCity],
@@ -83,20 +85,35 @@ _closest_pokemon_centers: dict[MapFRLG | MapRSE, list[PokemonCenter]] = {
 }
 
 
+def _get_reachable_pokemon_centers(
+    map_enum: MapFRLG | MapRSE, local_coordinates: tuple[int, int]
+) -> list[PokemonCenter]:
+    if map_enum is MapRSE.ROUTE104:
+        # The northern part (rows 0–30) and the southern part (rows 38 and up) of Route 104 are
+        # only connected through Petalburg Woods.
+        if local_coordinates[1] <= 30:
+            return [PokemonCenter.RustboroCity]
+        else:
+            return [PokemonCenter.PetalburgCity]
+
+    return _closest_pokemon_centers[map_enum]
+
+
 def find_closest_pokemon_center(
     location: MapLocation | tuple[MapFRLG | MapRSE, tuple[int, int]] | None = None,
 ) -> PokemonCenter:
+    if location is None:
+        location = get_player_location()
     if isinstance(location, MapLocation):
-        training_spot_map = location.map_group_and_number
-    elif location is not None:
-        training_spot_map = location[0]
+        training_spot_map = get_map_enum(location)
+        training_spot_coordinates = location.local_position
     else:
-        training_spot_map = get_player_location()[0]
+        training_spot_map, training_spot_coordinates = location
     pokemon_center = None
     path_length_to_pokemon_center = None
 
     if training_spot_map in _closest_pokemon_centers:
-        for pokemon_center_candidate in _closest_pokemon_centers[training_spot_map]:
+        for pokemon_center_candidate in _get_reachable_pokemon_centers(training_spot_map, training_spot_coordinates):
             try:
                 path_to = calculate_path(location, pokemon_center_candidate.value)
                 path_from = calculate_path(pokemon_center_candidate.value, location)

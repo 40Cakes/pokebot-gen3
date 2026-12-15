@@ -1,4 +1,17 @@
-import {ItemBag, ItemStorage, MapLocation, Player, PlayerAvatarType, Pokedex, Pokemon, PokemonStorage} from "./pokemon";
+import {
+    Gender,
+    ItemBag,
+    ItemStorage,
+    MapLocation,
+    NatureName,
+    Player,
+    PlayerAvatarType,
+    Pokedex,
+    Pokemon,
+    PokemonStorage, StatsValues,
+    StatusCondition,
+    TypeName
+} from "./pokemon";
 import {EffectiveEncounterList, Encounter, GlobalStats, RegularEncounterList, ShinyPhase} from "./stats";
 
 declare module PokeBotApi {
@@ -135,6 +148,36 @@ declare module PokeBotApi {
 
         step_counter: number;
     }
+
+    /**
+     * Response body for `GET /roamer`.
+     */
+    export type GetRoamerResponse = {
+        location: {
+            map_group: number;
+            map_number: number;
+            map_name: string;
+        };
+
+        condition: {
+            current_hp: number;
+            status_condition: StatusCondition;
+        };
+
+        pokemon: {
+            species: string;
+            gender: Gender;
+            personality_value: number;
+            shiny_value: number;
+            is_shiny: boolean;
+            is_anti_shiny: boolean;
+            level: number;
+            nature: NatureName;
+            ivs: StatsValues;
+            hidden_power_type: TypeName;
+            hidden_power_damage: number;
+        };
+    } | null;
 
     /**
      * Response body for `GET /items`.

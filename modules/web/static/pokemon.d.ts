@@ -5,7 +5,7 @@ type StatusCondition = "Healthy" | "Sleep" | "Poison" | "Burn" | "Freeze" | "Par
 type Marking = "Circle" | "Square" | "Triangle" | "Heart";
 type LevelUpType = "Medium Fast" | "Erratic" | "Fluctuating" | "Medium Slow" | "Fast" | "Slow";
 type TypeName =
-    "Normal"
+    | "Normal"
     | "Fighting"
     | "Flying"
     | "Poison"
@@ -23,8 +23,34 @@ type TypeName =
     | "Ice"
     | "Dragon"
     | "Dark";
+type NatureName =
+    | "Adamant"
+    | "Bashful"
+    | "Bold"
+    | "Brave"
+    | "Calm"
+    | "Careful"
+    | "Docile"
+    | "Gentle"
+    | "Hardy"
+    | "Hasty"
+    | "Impish"
+    | "Jolly"
+    | "Lax"
+    | "Lonely"
+    | "Mild"
+    | "Modest"
+    | "Naive"
+    | "Naughty"
+    | "Quiet"
+    | "Quirky"
+    | "Rash"
+    | "Relaxed"
+    | "Sassy"
+    | "Serious"
+    | "Timid"
 type ItemType =
-    "Mail"
+    | "Mail"
     | "UsableOutsideBattle"
     | "UsableInCertainLocations"
     | "PokeblockCase"
@@ -138,7 +164,7 @@ export type Nature = {
     index: number;
 
     // English name of this nature.
-    name: string;
+    name: NatureName;
 
     // Indicates how this nature affects certain stats values. One of these values
     // could be `1.1` (to indicate a +10% modifier), one could be `0.9%` (for the -10%
@@ -432,9 +458,9 @@ type MapTileEnterEvent = {
 
 type MapTileInteractEvent =
     { local_coordinates: [number, number]; elevation: number; } & (
-        | { kind: "Script"; player_facing_direction: "Any" | "Up" | "Down" | "Right" | "Left"; script: string; }
-        | { kind: "Hidden Item"; item: string; }
-        | { kind: "Secret Base"; secret_base_id: number; }
+    | { kind: "Script"; player_facing_direction: "Any" | "Up" | "Down" | "Right" | "Left"; script: string; }
+    | { kind: "Hidden Item"; item: string; }
+    | { kind: "Secret Base"; secret_base_id: number; }
     );
 
 type MapRegularObjectTemplate = {

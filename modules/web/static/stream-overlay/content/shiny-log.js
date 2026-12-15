@@ -26,11 +26,19 @@ function updateShinyLog(shinyLog) {
         const successful =
             entry.shiny_encounter.outcome === "Caught" ||
             entry.shiny_encounter.outcome === "InProgress" ||
-            entry.shiny_encounter.outcome === null;
+            entry.shiny_encounter.outcome === null ||
+            entry.shiny_encounter.type === "roamer";
 
         const sprite = speciesSprite(entry.shiny_encounter.pokemon.species_name_for_stats, "shiny");
         if (!successful) {
             sprite.classList.add("unsuccessful");
+        }
+
+        let extraSprite =itemSprite(entry.shiny_encounter.pokemon.held_item);
+        if (!successful) {
+            extraSprite = overlaySprite("cross");
+        } else if (entry.shiny_encounter.type === "roamer" && entry.shiny_encounter.outcome === "OpponentFled") {
+            extraSprite = overlaySprite("hourglass");
         }
 
         tbody.append(renderTableRow({
@@ -38,9 +46,7 @@ function updateShinyLog(shinyLog) {
             sprite: [
                 sprite,
                 genderSprite(entry.shiny_encounter.pokemon.gender),
-                successful
-                    ? itemSprite(entry.shiny_encounter.pokemon.held_item)
-                    : overlaySprite("cross"),
+                extraSprite,
             ],
             shinyValue: colouredShinyValue(entry.shiny_encounter.pokemon.shiny_value),
             phaseEncounters: formatInteger(entry.phase.encounters),

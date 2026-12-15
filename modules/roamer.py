@@ -138,6 +138,33 @@ class Roamer:
         )
         return (value * 40) // 63 + 30
 
+    def to_dict(self) -> dict:
+        location = self.map_group_and_number
+        return {
+            "location": {
+                "map_group": location[0],
+                "map_number": location[1],
+                "map_name": self.map_name,
+            },
+            "condition": {
+                "current_hp": self.current_hp,
+                "status_condition": self.status_condition.name,
+            },
+            "pokemon": {
+                "species": self.species.name,
+                "gender": self.gender,
+                "personality_value": self.personality_value,
+                "shiny_value": self.shiny_value,
+                "is_shiny": self.is_shiny,
+                "is_anti_shiny": self.is_anti_shiny,
+                "level": self.level,
+                "nature": self.nature.name,
+                "ivs": self.ivs.to_dict(),
+                "hidden_power_type": self.hidden_power_type.name,
+                "hidden_power_damage": self.hidden_power_damage,
+            },
+        }
+
     def __str__(self):
         output = f"{self.species.name}, lvl. {self.level}, {self.current_hp} HP"
         if self.status_condition != StatusCondition.Healthy:

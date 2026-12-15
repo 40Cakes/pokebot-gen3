@@ -1,0 +1,74 @@
+hoenn-map {
+    display: block;
+    position: relative;
+
+    /* The original image is 240×160px, this is 1.5× that size. */
+    width: 360px;
+    height: 240px;
+
+    > img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        opacity: .67;
+    }
+
+    map-icon {
+        display: block;
+        position: absolute;
+        width: max-content;
+        /* `top` and `left` (set by the element) specify the centre of the icon. */
+        transform: translate(-50%, -50%);
+        transition: top 200ms ease-in-out, left 200ms ease-in-out;
+
+        /* Animations apply to the image because the icon's own `transform` is needed for centring it. */
+        img {
+            display: block;
+        }
+
+        &[animation="pulse"] img {
+            animation: map-icon-pulse 2s ease-in-out infinite;
+        }
+
+        &[animation="heartbeat"] img {
+            animation: map-icon-heartbeat 1.8s ease-in-out infinite;
+        }
+    }
+
+    &[disabled] {
+        filter: grayscale(1);
+
+        map-icon {
+            display: none;
+        }
+    }
+}
+
+@keyframes map-icon-pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* Two quick beats (the second one being weaker), followed by a pause. */
+@keyframes map-icon-heartbeat {
+    0%, 30%, 100% {
+        transform: scale(1);
+    }
+
+    8% {
+        transform: scale(1.3);
+    }
+
+    16% {
+        transform: scale(1);
+    }
+
+    23% {
+        transform: scale(1.15);
+    }
+}

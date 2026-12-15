@@ -7,19 +7,23 @@
     <script src="./deps/tsparticles.confetti.bundle.min.js"></script>
     <script type="module">
         import CrossedOut from "./component/crossed-out.js";
+        import HoennMap from "./component/hoenn-map.js";
         import InfoBubble from "./component/info-bubble.js";
         import ItemSprite from "./component/item-sprite.js";
         import IV from "./component/iv.js";
         import IVSum from "./component/iv-sum.js";
+        import MapIcon from "./component/map-icon.js";
         import OverlaySprite from "./component/overlay-sprite.js";
         import PokemonSprite from "./component/pokemon-sprite.js";
         import ShinyValue from "./component/shiny-value.js";
 
         customElements.define("crossed-out", CrossedOut);
+        customElements.define("hoenn-map", HoennMap);
         customElements.define("info-bubble", InfoBubble);
         customElements.define("item-sprite", ItemSprite);
         // customElements.define("iv", IV, {extends: "span"});
         customElements.define("iv-sum", IVSum, {extends: "span"});
+        customElements.define("map-icon", MapIcon);
         customElements.define("overlay-sprite", OverlaySprite);
         customElements.define("pokemon-sprite", PokemonSprite);
         customElements.define("shiny-value", ShinyValue, {extends: "span"});
@@ -197,6 +201,10 @@
         </h2>
         <ul></ul>
     </div>
+    <div class="content-box" id="roamer-info">
+        <h2>Roaming Pokemon</h2>
+        <hoenn-map></hoenn-map>
+    </div>
     <div class="content-box" id="safari-rates">
         <h2>
             <img src="../sprites/items/Safari%20Ball.png" style="transform: scale(1.44)">Safari Zone Encounter
@@ -209,7 +217,7 @@
     </div>
     <div class="content-box" id="section-checklist">
         <h2>
-            <img src="../sprites/stream-overlay/target.png">Shiny Pokemon needed before the next gym
+            <img src="../sprites/stream-overlay/target.png"><span>Shiny Pokemon still needed to complete the challenge</span>
         </h2>
         <div id="section-progress-bar"><div></div></div>
         <ul></ul>
@@ -217,7 +225,7 @@
 
     <div class="content-box" id="gym-message" style="display: none;">
         <h2>
-            <img src="../sprites/stream-overlay/target.png">Sootopolis Gym
+            <img src="../sprites/stream-overlay/target.png">Final gym and becoming Champion
         </h2>
 
         <p style="text-align: center; line-height: 1.5rem;">
@@ -226,8 +234,13 @@
         </p>
 
         <ul>
-            <li data-flag="BADGE08_GET">Defeat Juan at Sootopolis Gym to get the Rain Badge</li>
-            <li data-flag="DEFEATED_WALLY_VICTORY_ROAD">Defeat Wally on Victory Road</li>
+            <li data-flag="BADGE06_GET">Defeat Winona at Fortree City to get the Feather Badge</li>
+            <li data-flag="LANDMARK_POKEMON_LEAGUE">Traverse Victory Road and reach the Pokemon League</li>
+            <li data-flag="DEFEATED_ELITE_4_SIDNEY|SYS_GAME_CLEAR">Defeat Elite 4 Sidney</li>
+            <li data-flag="DEFEATED_ELITE_4_PHOEBE|SYS_GAME_CLEAR">Defeat Elite 4 Phoebe</li>
+            <li data-flag="DEFEATED_ELITE_4_GLACIA|SYS_GAME_CLEAR">Defeat Elite 4 Glacia</li>
+            <li data-flag="DEFEATED_ELITE_4_DRAKE|SYS_GAME_CLEAR">Defeat Elite 4 Drake</li>
+            <li data-flag="SYS_GAME_CLEAR">Defeat Wallace and become Champion</li>
         </ul>
         <div class="current-location">
             <img src="/static/sprites/stream-overlay/pin.png"><span></span>

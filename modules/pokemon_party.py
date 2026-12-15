@@ -37,7 +37,7 @@ class Party:
         elif isinstance(item, Species):
             return any([pokemon.species is item for pokemon in self._pokemon])
         else:
-            return NotImplemented
+            return False
 
     def __iter__(self) -> Generator[PartyPokemon, None, None]:
         yield from self._pokemon

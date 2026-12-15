@@ -106,6 +106,8 @@ def soft_reset() -> Generator:
     random buttons there, so that the game ends up with a different RNG seed. R/S/E don't
     seed their RNG from the title screen timing, so there it just skips the title screen.
     """
+    # Buttons that are still being held would otherwise move the player once the game has loaded.
+    context.emulator.reset_held_buttons()
     context.emulator.reset()
     yield
 
