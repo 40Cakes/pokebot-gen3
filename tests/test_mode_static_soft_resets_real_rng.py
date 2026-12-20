@@ -48,6 +48,15 @@ class TestStaticSoftResetsRealRng(BotTestCase):
             yield
 
         summary = f"{len(battles)} battles in {frames} frames"
+
+        # The bot switches to Manual mode for a shiny (or a custom filter match): that's the mode working, so the
+        # run just ends there. Anything else that stops it is a failure.
+        stopped_on_encounter = False
+        if context.bot_mode == "Manual":
+            if not battles or not battles[-1][1].is_of_interest:
+                self.fail(f"Switched to Manual mode: {context.message!r} ({summary})")
+            context.bot_mode_instance.allow_ending_on_manual_mode = True
+            stopped_on_encounter = True
         if len(battles) >= 200:
             pvs = [pv for pv, _ in battles]
             gaps = [b - a for a, b in zip(battle_frames, battle_frames[1:])]
@@ -57,7 +66,8 @@ class TestStaticSoftResetsRealRng(BotTestCase):
                 f"frames_per_reset_first100={sum(gaps[:100]) // 100} last100={sum(gaps[-100:]) // 100}",
                 flush=True,
             )
-        self.assertGreaterEqual(len(battles), self.RESETS, f"Too few encounters: {summary}")
+        if not stopped_on_encounter:
+            self.assertGreaterEqual(len(battles), self.RESETS, f"Too few encounters: {summary}")
 
         # A reset that gives the same Pokémon as the one before is skipped without a trace, so it has to be rare.
         # R/S/E soft reset from the same RNG seed every time and have none. FR/LG use random seeds (about 1,300
@@ -71,4 +81,4 @@ class TestStaticSoftResetsRealRng(BotTestCase):
         # Every other encounter is logged exactly once: none lost, none twice.
         expected = [pv for pv, value in battles if value is not EncounterValue.RepeatEncounter]
         logged = [encounter.pokemon.personality_value for encounter in self.stats.logged_encounters]
-        self.assertEqual(expected, logged[: len(expected)], f"Encounters logged more or less than once: {summary}")
+        self.assertEqual(expected, logged, f"Encounters logged more or less than once: {summary}")
