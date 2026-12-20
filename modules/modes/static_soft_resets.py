@@ -123,10 +123,16 @@ class StaticSoftResetsMode(BotMode):
 
         while context.bot_mode != "Manual":
             yield from soft_reset()
-            yield from wait_for_unique_rng_value()
+            if encounter.name != "Groudon/Kyogre":
+                yield from wait_for_unique_rng_value()
 
             if encounter.name == "Groudon/Kyogre":
                 yield from wait_for_task_to_start_and_finish("Task_MapNamePopup")
+                # The battle starts at a fixed time after the map loaded. Waiting for a unique RNG value before
+                # the map name popup only delays something that is waited for anyway, so every reset would end up
+                # with the same RNG value and the same Pokémon. It has to be the last thing before the battle. The battle
+                # then starts after 1 frame more or less depending on the reset, hence the tolerance.
+                yield from wait_for_unique_rng_value(tolerance=1)
                 context.emulator.press_button(get_player_avatar().facing_direction)
                 yield from wait_for_n_frames(2)
                 yield from wait_for_task_to_start_and_finish("Task_BattleStart", "B")

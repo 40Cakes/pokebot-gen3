@@ -493,6 +493,7 @@ def _run_test(test_generator: Generator, frame_limit: int = DEFAULT_FRAME_LIMIT)
 
         # Reset all bot listeners if the emulator has been reset.
         if previous_frame_info is not None and previous_frame_info.frame_count > frame_info.frame_count:
+            context.state_cache.reset()
             context.bot_listeners = get_bot_listeners(context.rom)
 
         for listener in context.bot_listeners.copy():
@@ -616,7 +617,7 @@ def set_next_rng_seed(rng_seed: int) -> None:
     rng_value = rng_seed
     write_symbol("gRngValue", pack_uint32(rng_value))
 
-    def simulate_rng():
+    def simulate_rng(*args, **kwargs):
         nonlocal rng_value
         yield
         write_symbol("gRngValue", pack_uint32(rng_value))
@@ -659,7 +660,7 @@ def use_unique_rng_values() -> None:
 
     rng_history: set[int] = set()
 
-    def wait_for_unique_rng_value():
+    def wait_for_unique_rng_value(*args, **kwargs):
         rng_value = unpack_uint32(read_symbol("gRngValue"))
         while rng_value in rng_history:
             advance_rng_sequence()
