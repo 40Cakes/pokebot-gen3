@@ -1,7 +1,7 @@
 🏠 [`pokebot-gen3` Wiki Home](../Readme.md)
 
-Roamer Hunt FAQ
-================
+🏃 Roamer Hunt FAQ
+===================
 
 ## What's going on?
 
@@ -10,7 +10,9 @@ We are hunting the Roaming Pokémon of Hoenn: Latias/Latios.
 
 ## Do we HAVE to go through all that dialogue? Can't we save after it?
 
-No. The game generates the Roaming Pokémon and all its stats -- including
+Yes we do, and no we cannot.
+
+The game generates the Roaming Pokémon and all its stats -- including
 whether it is shiny or not -- once the player answer's mum's question
 about the colour. If we save at any point after that, we would always
 encounter the same Pokémon with the same stats.
@@ -18,6 +20,8 @@ encounter the same Pokémon with the same stats.
 That question is part of a scripted scene that starts when the player
 leaves his room. So that's the last place where we can save before the
 Roamer is generated.
+
+![Question that will generate the Roamer](../images/roamer_generation.png)
 
 
 ## Why do we hunt in _that_ particular spot?
@@ -89,18 +93,6 @@ The Roamer is at Level 40, so at a higher level than Staryu and thus won't
 be repelled.
 
 
-## How often is Bot spinning on each visit to Route 118? Isn't there a risk we miss the Roamer?
-
-Yes, that can happen.
-
-Each visit, Bot will do 35 turns (or just 20 when arriving from Mauville,
-because it'll have traversed some tall grass and the water already.)
-
-That gives us a very high chance to encounter the Roamer when it's on that
-route, but not guaranteed. On average it's still faster than to spin longer
-on each visit.
-
-
 ## How long does it take to find the Roamer?
 
 Each round trip takes about 15 seconds and has a chance of about 8% to find
@@ -133,17 +125,21 @@ setting up, we can already encounter it during that brief surfing section.
 
 ## What will we do when we encounter a shiny?
 
-We don't _need_ to catch it right now, and we don't have a party suitable
-for that. We can't fetch other Pokémon because we had to save right
-after the Pokémon League and end credits. There is no opportunity
-to go to a PC and change the party. The PC in the player's room
-only allows item management.
+We don't _need_ to catch it right now. We only need to _find_ a shiny.
+Once we have encountered it as a shiny it will remaing a shiny while
+roaming around Hoenn. Each time we re-encounter it, it will have the
+same stats and still be shiny.
+
+We don't have a party suitable for catching it right now. We can't fetch
+other Pokémon because we had to save right after the Pokémon League and
+end credits. There is no opportunity to go to a PC and change the party. 
+The PC in the player's room only allows item management.
 
 So Bot will throw a single Premier Ball, Latias/Latios will almost certainly
 break free (only 0.416% chance to catch it in the first ball), and then flee.
 
-We will catch it later. (For more information regarding our catch
-strategy, [click here](https://gist.github.com/hanzi/810f6a43b9a2d45ea6b621c43835a5ee#strategy-for-the-roamer-latiaslatios).)
+We will catch it later, possibly even as the last thing we do in this
+challenge. (For more information regarding our catch strategy, [click here](https://gist.github.com/hanzi/810f6a43b9a2d45ea6b621c43835a5ee#strategy-for-the-roamer-latiaslatios).)
 
 
 ## Will Bot catch any Roamer with the same value in all 6 IVs?
