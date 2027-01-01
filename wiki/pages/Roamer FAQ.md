@@ -113,6 +113,18 @@ with dad, mum, and the professor, you get **about 5 minutes per reset on
 average, or 12 encounters/hour**.
 
 
+## We can see the Roamer's location on the overlay map! Why does Bot still have to check the grass?
+
+That location is read from memory, what you could not do on a regular GBA.
+
+We show it there for viewers to enjoy, but our rule is that the bot should
+not abuse its access to game memory and only do what someone with superhuman
+reaction time could do on real hardware.
+
+So, even though the bot technically _knows_ where the Roamer is, it mustn't
+use that information and still check the grass each time.
+
+
 ## Wait, did the Roamer just appear on water?
 
 Yes, that can happen. If the Roamer happens to be on Route 118 while we're
