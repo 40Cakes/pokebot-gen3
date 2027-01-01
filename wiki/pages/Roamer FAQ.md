@@ -5,7 +5,7 @@ Roamer Hunt FAQ
 
 ## What's going on?
 
-We are hunting the Roaming Pokémon of Hoenn, Latias/Latios.
+We are hunting the Roaming Pokémon of Hoenn: Latias/Latios.
 
 
 ## Do we HAVE to go through all that dialogue? Can't we save after it?
@@ -22,54 +22,53 @@ Roamer is generated.
 
 ## Why do we hunt in _that_ particular spot?
 
-tl;dr: Because Route 118 is the route that the Roaming Pokémon will be on
-most often.
+tl;dr: Because Route 118 is where the Roaming Pokémon is most likely 
+show up.
 
-Longer answer: The way the Roaming Pokémon moves works like this: Each time
-the the player switches maps (i.e. enters another route, a building, etc.)
-the Roamer moves.
+Longer answer: The Roamer moves each time the player switches maps. How it
+moves depends on how the player does that:
 
-Most of the time (93.75%), it will move to a **neighbouring** route to the
-one it's currently on. (In the other case, 1/16th of the time, it picks a
-route at random.)
+- **Walking, cycling or surfing to the next map:** Most of the time (93.75%), the
+  Roamer moves to a **neighbouring** route. Otherwise, it jumps to a random one.
+- **Using a door, cave entrance, Fly, etc.:** It always jumps to a **random** route.
 
-Because Route 118 has the most neighbouring routes -- towns are ignored, so
-Route 118 is adjacent to Routes 111, 117, 110, 119, and 123 -- it is visited
-most often.
+Route 118 has the most neighbours the Roamer can come from: Routes 110, 111,
+117, 119 and 123. (Towns are ignored.)
 
-On average, the Roamer spends ~12% of the time on Route 118, nearly double
-that of the runner-up, Route 110.
+With the path we take, the Roamer is on Route 118 about 9.3% of the time when we
+arrive, considerably more often than on the on-land runner-up, Route 110 (6.72%).
 
 
 ## Why are we entering that house? (The Berry Master's house)
 
-Like mentioned above, the Roamer will usually move to adjacent routes. But
-in that case, there is a catch: The Roamer will **not** move to a route that
-the player has recently been on.
+tl;dr: Because we need to get Route 118 out of our 'recently visited' list as
+the Roamer avoids those.
 
-The game 'remembers' the last 2 maps that the player visited, so these cannot
-be visited by the Roamer.
+Longer answer: The Roamer will not move to the map that the player was on
+**two map changes ago**. (The only exception is when it jumps to a random route.)
 
-So if we were to only move from Route 118 to Route 123 and back to Route 118,
-our history would look like this:
+If we only went from Route 118 to Route 123 and back, that map would be Route 118
+itself, and we'd have just a 0.3% chance of finding the Roamer there.
 
-1. Route 123
-2. Route 118
+Entering and leaving the house adds two more map changes:
 
-Meaning that Route 118 could not be visited by the Roamer.
+Route 118 → Route 123 → **Berry Master's house** → Route 123 → Route 118
 
-So we need one more map transition to 'purge' Route 118 out of our location
-history, and that house just happens to be the closest other map. Entering and
-leaving it makes our location history look like this:
+Now the blocked map is the house, where the Roamer never goes anyway. And that
+house just happens to be the closest one.
 
-1. Route 123
-2. Berry Master's House.
 
-The only exception is that 1/16th case where the Roamer chooses a random
-destination. In that case the location history is not checked.
+## Why is Bot cycling in circles? Isn't there a risk we miss the Roamer?
 
-But that only happens in 6.25% of cases, so we'd be much less likely to
-encounter the Roamer.
+Each tile we ride through the grass is a chance for an encounter. Being on a bike
+lowers the encounter rate by 20%, but the Mach Bike is so fast that it's still
+better than spinning on the spot.
+
+Each visit, Bot rides 3 laps, or 48 tiles. (Just 2 laps when arriving from
+Mauville, because it has already crossed some water and tall grass by then.)
+
+If the Roamer is there, we have a chance of about 89% to run into it. So yes, we
+can miss it. But on average, it's faster to leave and try again than to stay longer.
 
 
 ## How does Bot decide whether to choose Latias or Latios?
@@ -80,9 +79,11 @@ Latios in a row, but on average we should see about equal amounts of either.
 
 ## Why is Staryu in our party?
 
-Staryu is at level 36 and higher than any Pokémon we could encounter on
-Route 118 (including the water section), so using Repel means we will
-never encounter anything other than the Roaming Pokémon.
+Two reasons. First, its ability Illuminate doubles the encounter rate.
+
+Second, its level: Staryu is at level 36 and higher than any Pokémon we
+could encounter on Route 118 (including the water section), so using Repel
+means we will never encounter anything other than the Roaming Pokémon.
 
 The Roamer is at Level 40, so at a higher level than Staryu and thus won't
 be repelled.
@@ -98,6 +99,24 @@ because it'll have traversed some tall grass and the water already.)
 That gives us a very high chance to encounter the Roamer when it's on that
 route, but not guaranteed. On average it's still faster than to spin longer
 on each visit.
+
+
+## How long does it take to find the Roamer?
+
+Each round trip takes about 15 seconds and has a chance of about 8% to find
+the Roamer. So on average, it takes about 12 trips, or a bit over 3 minutes.
+Half of the time we find it within about 2 minutes, but with bad luck it can
+take much longer.
+
+Add to that about 2 minutes it takes for the soft reset and all that dialogue
+with dad, mum, and the professor, you get **about 5 minutes per reset on
+average, or 12 encounters/hour**.
+
+
+## Wait, did the Roamer just appear on water?
+
+Yes, that can happen. If the Roamer happens to be on Route 118 while we're
+setting up, we can already encounter it during that brief surfing section.
 
 
 ## What will we do when we encounter a shiny?
